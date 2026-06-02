@@ -17,6 +17,8 @@ import { Ionicons } from "@expo/vector-icons";
 import { Input } from "@/components/Input";
 import { Button } from "@/components/Button";
 
+import { authService } from "@/services/authService";
+
 const schema = z.object({
   email: z.string().email("E-mail inválido"),
 });
@@ -34,10 +36,18 @@ export default function ForgotPasswordScreen() {
   } = useForm<FormData>({ resolver: zodResolver(schema) });
 
   async function onSubmit(values: FormData) {
-    // Mock: simula envio
-    await new Promise((r) => setTimeout(r, 1000));
+  try {
+    await authService.passwordRecovery(values.email);
+
     setSent(true);
+  } catch (error: any) {
+    Alert.alert(
+      "Erro",
+      error?.response?.data?.message ??
+        "Não foi possível enviar o e-mail de recuperação."
+    );
   }
+}
 
   return (
     <KeyboardAvoidingView

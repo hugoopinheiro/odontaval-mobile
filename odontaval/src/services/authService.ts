@@ -39,4 +39,28 @@ export const authService = {
     }>(`/api/v1/users/${userId}`);
     return data.data;
   },
+
+  async passwordRecovery(email: string) {
+  const { data } = await api.post(
+    "/api/auth/password-recovery",
+    {
+      email,
+    }
+  );
+
+  return data;
+},
+
+  async resetPassword(payload: {
+  userId: string;
+  recoveryToken: string;
+  newPassword: string;
+}) {
+  const { data } = await api.post(
+    "/api/auth/reset-password",
+    payload
+  );
+
+  return data;
+}
 };
